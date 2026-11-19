@@ -35,6 +35,12 @@ test = [
     "pyfakefs",
     "mock",
 ]
+# Packaging helpers. strip-python3 removes type annotations and downgrades
+# the syntax to python 2.7 compatible code for what is installed on XCP-ng
+# 8.3.
+build = [
+    "strip-python3",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
