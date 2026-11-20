@@ -1,4 +1,3 @@
-#!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
 import logging
@@ -8,33 +7,61 @@ import signal
 import subprocess
 import sys
 import traceback
+import types  # noqa: F401 (used in type comments)
 from contextlib import contextmanager
 from functools import wraps
+
+try:
+    from typing import (  # noqa: F401
+        TYPE_CHECKING,
+        Any,
+        Callable,
+        Iterator,
+        List,
+        NoReturn,
+        Optional,
+        Sequence,
+        Type,
+        Union,
+    )
+except ImportError:  # python 2.7 without typing module
+    TYPE_CHECKING = False  # type: ignore[misc]
+
+if TYPE_CHECKING:
+    from typing_extensions import TypedDict
+    RunResult = TypedDict('RunResult', {
+        'stdout': str,
+        'stderr': str,
+        'command': Sequence[str],
+        'returncode': int,
+    })
 
 import XenAPIPlugin
 
 
 class NoNewlineFormatter(logging.Formatter):
     def format(self, record):
+        # type: (logging.LogRecord) -> str
         formatted = super(NoNewlineFormatter, self).format(record)
         return formatted.replace("\n", "\\n").replace("\r", "\\r")
 
 def configure_logging(name):
+    # type: (str) -> logging.Logger
     log_file = "/var/log/" + name + "-plugin.log"
     enable_dev_logging_file = "/opt/xensource/packages/files/" + name + "-plugin/devlogging_enabled"
 
     logger = logging.getLogger(name)
     logger.setLevel(logging.DEBUG)
 
-    def handle_unhandled_exceptions(exception_type, exception_value,
-                                    exception_traceback):
+    def handle_unhandled_exceptions(exception_type, exception_value, exception_traceback):
+        # type: (Type[BaseException], BaseException, Optional[types.TracebackType]) -> None
         if not issubclass(exception_type, KeyboardInterrupt):
             log_unhandled_exception("standalone", exception_type, exception_value,
                                     exception_traceback)
         sys.__excepthook__(exception_type, exception_value, exception_traceback)
 
-    def log_unhandled_exception(origin, exception_type, exception_value,
-                                exception_traceback):
+    def log_unhandled_exception(origin, exception_type, exception_value, exception_traceback):
+        # type: (str, Type[BaseException], BaseException, Optional[types.TracebackType]) -> None
         logger.error("Nobody caught %s exception: %s" % (origin, exception_type))
         problem = traceback.format_exception(exception_type,
                                              exception_value,
@@ -46,8 +73,8 @@ def configure_logging(name):
         '%(asctime)s - [%(process)d] - %(levelname)s - %(message)s',
         '%Y-%m-%d %H:%M:%S')
 
-    handlers = []
-    log_level = logging.INFO
+    handlers = []  # type: List[logging.Handler]
+    log_level = logging.INFO  # type: int
 
     if os.access(os.path.dirname(log_file), os.W_OK):
         fileh = logging.handlers.RotatingFileHandler(log_file, maxBytes=5 * 1024 * 1024, backupCount=5)
@@ -70,13 +97,16 @@ def configure_logging(name):
 
 class ProcessException(subprocess.CalledProcessError):
     def __init__(self, code, command, stdout, stderr):
+        # type: (int, Sequence[str], str, str) -> None
         super(ProcessException, self).__init__(code, command, output=stdout)
-        self.stderr = stderr
+        self.stderr = stderr  # stderr= keyword only in py3.5+
 
     def __str__(self):
+        # type: () -> str
         return "Command '%s' failed with code: %d" % (self.cmd, self.returncode)
 
 def run_command(command, check=True):
+    # type: (Sequence[str], bool) -> RunResult
     with open(os.devnull, 'rb') as devnull:
         proc = subprocess.Popen(
             list(command),
@@ -92,7 +122,7 @@ def run_command(command, check=True):
         'stderr': err.decode('utf-8', 'replace'),
         'command': command,
         'returncode': proc.returncode,
-    }
+    }  # type: RunResult
 
     if check and proc.returncode != 0:
         raise ProcessException(proc.returncode, command, result['stdout'], result['stderr'])
@@ -104,7 +134,9 @@ class TimeoutException(Exception):
 
 @contextmanager
 def timeout(seconds):
+    # type: (int) -> Iterator[None]
     def handler(signum, frame):
+        # type: (int, Optional[object]) -> None
         raise TimeoutException()
 
     old_handler = signal.signal(signal.SIGALRM, handler)
@@ -118,6 +150,7 @@ def timeout(seconds):
 
 
 def strtobool(str):
+    # type: (Optional[str]) -> bool
     # Note: `distutils` package is deprecated and slated for removal in Python 3.12.
     # There is not alternative for strtobool.
     # See: https://peps.python.org/pep-0632/#migration-advice
@@ -135,12 +168,15 @@ def strtobool(str):
 
 
 def raise_plugin_error(code, message, details='', backtrace=''):
+    # type: (Union[str, int], str, str, str) -> NoReturn
     raise XenAPIPlugin.Failure(str(code), [message, details, backtrace])
 
 
 def error_wrapped(func):
+    # type: (Callable[..., Any]) -> Callable[..., Any]
     @wraps(func)
     def wrapper(*args, **kwds):
+        # type: (*Any, **Any) -> Any
         try:
             return func(*args, **kwds)
         except XenAPIPlugin.Failure:
@@ -161,4 +197,5 @@ def error_wrapped(func):
 
 
 def install_package(package_name):
+    # type: (str) -> RunResult
     return run_command(['yum', 'install', '-y', package_name])
