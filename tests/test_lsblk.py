@@ -10,7 +10,7 @@ from lsblk import list_block_devices
 class TestListBlockDevices:
     def test_lsblk(self, run_command):
         lsblk_return_value = {
-            "stdout": b'''NAME="sdb" KNAME="sdb" PKNAME="" SIZE="64424509440" TYPE="disk" RO="0" MOUNTPOINT=""
+            "stdout": '''NAME="sdb" KNAME="sdb" PKNAME="" SIZE="64424509440" TYPE="disk" RO="0" MOUNTPOINT=""
 NAME="sda" KNAME="sda" PKNAME="" SIZE="64424509440" TYPE="disk" RO="0" MOUNTPOINT=""
 NAME="sda4" KNAME="sda4" PKNAME="sda" SIZE="536870912" TYPE="part" RO="0" MOUNTPOINT=""
 NAME="sda2" KNAME="sda2" PKNAME="sda" SIZE="19327352832" TYPE="part" RO="0" MOUNTPOINT=""
@@ -21,13 +21,13 @@ PKNAME="sda3" SIZE="19847446528" TYPE="lvm" RO="0" MOUNTPOINT="/run/sr-mount/1fa
 NAME="sda1" KNAME="sda1" PKNAME="sda" SIZE="19327352832" TYPE="part" RO="0" MOUNTPOINT="/"
 NAME="sda6" KNAME="sda6" PKNAME="sda" SIZE="1073741824" TYPE="part" RO="0" MOUNTPOINT="[SWAP]"'''}
         udevadm_return_value = {
-            "stdout": b"\n\n".join(
-                b"\n".join([
-                    b'''N: ''' + dev,
-                    b'''S: disk/by-id/wwn-0x6c81f660e6c1d5002a0a4ad00dacf429''',
-                    b'''S: disk/by-id/scsi-36c81f660e6c1d5002a0a4ad00dacf429''',
+            "stdout": "\n\n".join(
+                "\n".join([
+                    '''N: ''' + dev,
+                    '''S: disk/by-id/wwn-0x6c81f660e6c1d5002a0a4ad00dacf429''',
+                    '''S: disk/by-id/scsi-36c81f660e6c1d5002a0a4ad00dacf429''',
                 ])
-                for dev in (b"sdb", b"sda", b"sda1", b"sda2", b"sda3", b"sda4", b"sda5", b"sda6", b"dm-0"))
+                for dev in ("sdb", "sda", "sda1", "sda2", "sda3", "sda4", "sda5", "sda6", "dm-0"))
         }
 
         def mock_run_command(command):
