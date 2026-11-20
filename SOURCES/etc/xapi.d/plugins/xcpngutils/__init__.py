@@ -76,13 +76,32 @@ class ProcessException(subprocess.CalledProcessError):
     def __str__(self):
         return "Command '%s' failed with code: %d" % (self.cmd, self.returncode)
 
+def _to_native_str(data):
+    # py2: keep bytes (== str), as unicode breaks "{}".format() on non-ASCII output
+    if isinstance(data, str):
+        return data
+    return data.decode('utf-8', 'replace')
+
 def run_command(command, check=True):
-    process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    stdout, stderr = process.communicate()
-    code = process.returncode
-    if check and code != 0:
-        raise ProcessException(code, command, stdout, stderr)
-    result = {'stdout': stdout, 'stderr': stderr, 'command': command, 'returncode': code}
+    with open(os.devnull, 'rb') as devnull:
+        proc = subprocess.Popen(
+            command,
+            stdin=devnull,  # 2.7 doesn't have subprocess.DEVNULL
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            close_fds=True,  # 2.7's default is False
+        )
+        out, err = proc.communicate()
+
+    result = {
+        'stdout': _to_native_str(out),
+        'stderr': _to_native_str(err),
+        'command': command,
+        'returncode': proc.returncode,
+    }
+
+    if check and proc.returncode != 0:
+        raise ProcessException(proc.returncode, command, result['stdout'], result['stderr'])
     return result
 
 

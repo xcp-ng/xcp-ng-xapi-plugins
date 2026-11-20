@@ -15,8 +15,8 @@ LSBLK_COLUMNS = "NAME,KNAME,PKNAME,SIZE,TYPE,RO,MOUNTPOINT"
 DISK_BY = "id"
 
 def _run(cmd):
-    """Small helper to run a [cmd, ...] and get its decoded and stripped output."""
-    return run_command(cmd)["stdout"].decode("utf-8").strip()
+    """Small helper to run a [cmd, ...] and get its stripped output."""
+    return run_command(cmd)["stdout"].strip()
 
 def udev_export_db():
     """Check udev database to extract a dict of {device_name: [list, of, symlinks], ...}."""
