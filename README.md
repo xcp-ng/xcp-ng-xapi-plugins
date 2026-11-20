@@ -6,6 +6,9 @@ This repo hosts all the extra plugins installed in a XCP-ng host in `/etc/xapi.d
 
 The sources must stay compatible with the oldest python the plugins run on:
 **python 2.7** on XCP-ng 8.3 (**3.6** is also available) and **python 3.12** on XCP-ng 9.0.
+The code is written with type annotations;
+for XCP-ng 8.3 the annotations are removed and the syntax downgraded by `strip-python3` at release time (the RPM installs the converted sources),
+while the test suite and linters run on the annotated source.
 
 ### Run the tests
 

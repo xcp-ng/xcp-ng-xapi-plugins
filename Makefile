@@ -9,12 +9,18 @@ CHECKER += pydocstyle
 CHECKER += pyright
 CHECKER += ruff
 
+BUILD =
+BUILD += strip-compat
+
 MAIN =
 MAIN += wox
 
-.PHONY: all checker main $(CHECKER) $(MAIN)
+.PHONY: all build checker main $(BUILD) $(CHECKER) $(MAIN)
 
-all: checker main
+all: build checker main
+
+# Equivalent to the GitHub Actions workflow in .github/workflows/build.yaml
+build: $(BUILD)
 
 # Equivalent to the GitHub Actions workflow in .github/workflows/checker.yml
 checker: $(CHECKER)
@@ -42,6 +48,9 @@ pyright:
 
 ruff:
 	uv run --group checker ruff check
+
+strip-compat:
+	uv run --python 3.12 --group build scripts/check_stripped_compat.sh all
 
 wox:
 	rm -rf .venv
