@@ -28,8 +28,13 @@ test = [
     "mock",
 ]
 
-[pytest]
-testpaths = "tests"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+log_cli = true
+log_cli_level = "info"
+log_cli_format = "%(asctime)s %(levelname)s %(message)s"
+log_cli_date_format = "%b %d %H:%M:%S"
 
 # Normal tooling doesn't support python 3.6, use Wox to set it up
 # XCP-ng 8.3 uses Python 3.6, XCP-ng 9.0 uses Python 3.12
