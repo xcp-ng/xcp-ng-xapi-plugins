@@ -29,8 +29,13 @@ dev = [
     "wox",
 ]
 
-[pytest]
-testpaths = "tests"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+log_cli = true
+log_cli_level = "info"
+log_cli_format = "%(asctime)s %(levelname)s %(message)s"
+log_cli_date_format = "%b %d %H:%M:%S"
 
 [tool.uv]
 # This repo is not a distributable python package: the sources are installed
