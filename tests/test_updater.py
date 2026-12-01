@@ -332,10 +332,6 @@ class TestNotLockedLockFile:
 # ==============================================================================
 
 class MockedUpdaterConfigParser(ConfigParser):
-    def __init__(self, defaults={}):
-        self._defaults = defaults
-        self._sections = {}
-
     def sections(self):
         return ['repo_yum', 'repo_yum_2', 'repo_yum_3']
 
