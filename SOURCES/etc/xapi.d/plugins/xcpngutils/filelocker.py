@@ -1,10 +1,11 @@
-from functools import partial
-from xcpngutils import TimeoutException, timeout
 import errno
 import fcntl
 import os
 import signal
 import sys
+from functools import partial
+
+from xcpngutils import TimeoutException, timeout
 
 FILE_LOCKER_DIRECTORY = "/var/run/"
 

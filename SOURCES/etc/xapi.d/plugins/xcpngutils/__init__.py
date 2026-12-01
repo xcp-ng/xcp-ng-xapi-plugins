@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-import json
 import logging
 import logging.handlers
 import os
@@ -9,9 +8,11 @@ import signal
 import subprocess
 import sys
 import traceback
-import XenAPIPlugin
 from contextlib import contextmanager
 from functools import wraps
+
+import XenAPIPlugin
+
 
 class NoNewlineFormatter(logging.Formatter):
     def format(self, record):
