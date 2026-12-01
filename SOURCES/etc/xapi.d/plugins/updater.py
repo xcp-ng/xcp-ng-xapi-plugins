@@ -152,7 +152,7 @@ def install_helper(session, args, action):
             session.xenapi.task.destroy(task)
         if error:
             raise error
-        return json.dumps(res)
+    return json.dumps(res)
 
 @error_wrapped
 @operationlock(timeout=10)
