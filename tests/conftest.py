@@ -1,9 +1,10 @@
 import pathlib
-import pytest
 import sys
 
 import mocked_xen_api_plugin
 import mocked_yum
+import pytest
+
 
 def pytest_configure():
     pytest.plugins_lock_file = '/var/lib/xcp-ng-xapi-plugins/pytest.lock'

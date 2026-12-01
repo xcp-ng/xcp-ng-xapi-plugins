@@ -1,21 +1,13 @@
 import errno
 import fcntl
 import json
+import time
+
 import mock
 import pytest
-import time
 import XenAPIPlugin
-
 from mocked_configparser import ConfigParser
-
-from updater import \
-    install, \
-    check_update, \
-    get_proxies, \
-    set_proxies, \
-    update, \
-    query_installed, \
-    DEFAULT_REPOS
+from updater import DEFAULT_REPOS, check_update, get_proxies, install, query_installed, set_proxies, update
 
 # ==============================================================================
 # Install/Update.
