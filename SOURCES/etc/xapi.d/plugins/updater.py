@@ -1,20 +1,19 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from functools import wraps
 import json
-import yum
+from functools import wraps
 
 import XenAPIPlugin
-
-from xcpngutils import configure_logging, run_command, error_wrapped
-from xcpngutils.filelocker import FileLocker
+import yum
 
 try:
     from ConfigParser import ConfigParser
 except ImportError:
     from configparser import ConfigParser
 
+from xcpngutils import configure_logging, error_wrapped, run_command
+from xcpngutils.filelocker import FileLocker
 
 DEFAULT_REPOS = ('xcp-ng-base', 'xcp-ng-updates', 'xcp-ng-linstor')
 
