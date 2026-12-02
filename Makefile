@@ -5,6 +5,7 @@ CHECKER += autopep8
 CHECKER += flake8
 CHECKER += pycodestyle
 CHECKER += pydocstyle
+CHECKER += pyright
 CHECKER += ruff
 
 MAIN =
@@ -31,6 +32,9 @@ pycodestyle:
 
 pydocstyle:
 	uv run --group checker pydocstyle SOURCES tests
+
+pyright:
+	uv run --group checker pyright
 
 ruff:
 	uv run --group checker ruff check

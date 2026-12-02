@@ -27,6 +27,7 @@ checker = [
     "flake8",
     "pycodestyle",
     "pydocstyle",
+    "pyright",
     "ruff",
 ]
 test = [
@@ -48,6 +49,13 @@ log_cli_date_format = "%b %d %H:%M:%S"
 # by the xcp-ng-xapi-plugins RPM from SOURCES/etc/xapi.d/plugins.
 # uv only manages the test environment.
 package = false
+
+[tool.pyright]
+# Type check with the oldest python the sources must support (XCP-ng 8.3).
+pythonVersion = "3.6"
+typeCheckingMode = "basic"
+include = ["SOURCES/etc/xapi.d/plugins/xcpngutils"]
+extraPaths = ["stubs"]
 
 [tool.ruff]
 # The sources must stay compatible with python 3.6 (XCP-ng 8.3);
