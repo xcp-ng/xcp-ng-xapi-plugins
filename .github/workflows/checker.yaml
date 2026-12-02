@@ -1,4 +1,4 @@
-name: Check coding style
+name: Static code checkers
 
 on: [push]
 

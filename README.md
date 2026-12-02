@@ -2,6 +2,22 @@
 
 This repo hosts all the extra plugins installed in a XCP-ng host in `/etc/xapi.d/plugins`.
 
+## Development
+
+The sources must stay compatible with the oldest python the plugins run on:
+**python 2.7** on XCP-ng 8.3 (**3.6** is also available) and **python 3.12** on XCP-ng 9.0.
+
+### Run the tests
+
+```bash
+# using make(1)
+make all
+
+# manually (with only the current running python version)
+pip install --group test
+pytest
+```
+
 ## Return format
 
 A plugin should respect this return format:
@@ -445,15 +461,4 @@ $ xe host-call-plugin host-uuid=<uuid> plugin=sdncontroller.py args:bridge=xenbr
   "stderr": "ovs-ofctl: xenbr10 is not a bridge or a socket\n",
   "stdout": ""
 }
-```
-
-## Tests
-
-Install the test dependencies:
-```bash
-pip install --group test
-```
-and run the tests:
-```bash
-pytest
 ```
