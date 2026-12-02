@@ -1,6 +1,14 @@
 repos:
   - repo: local
     hooks:
+      - id: "autopep8"
+        name: "run autopep8"
+        language: "system"
+        require_serial: true
+        entry: "uv run autopep8 --global-config /dev/null --diff --exit-code"
+        types: ["python"]
+        stages: ["manual"]
+
       - id: "pycodestyle"
         name: "run pycodestyle"
         language: "system"

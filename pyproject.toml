@@ -20,6 +20,7 @@ Issues = "https://github.com/xcp-ng/xcp-ng-xapi-plugins/issues"
 
 [dependency-groups]
 dev = [
+    "autopep8",
     "pydocstyle",
     "pycodestyle",
     "pyfakefs",

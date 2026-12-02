@@ -1,6 +1,7 @@
 # Makefile to run static code checkers locally
 
 FORMATS =
+FORMATS += autopep8
 FORMATS += pycodestyle
 FORMATS += pydocstyle
 FORMATS += ruff

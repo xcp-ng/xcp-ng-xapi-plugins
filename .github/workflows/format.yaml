@@ -14,6 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         hook:
+        - autopep8
         - pycodestyle
         - pydocstyle
         - ruff
