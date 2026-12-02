@@ -13,6 +13,7 @@ class PidFile(FileLocker):
         super(PidFile, self).__init__(lockname, timeout, auto_remove, dir)
 
     def _locked(self):
+        assert self.file is not None
         self.file.seek(0)
         self.file.truncate()
         self.file.write('{}\n'.format(self.pid))
