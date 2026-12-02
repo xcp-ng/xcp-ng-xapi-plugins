@@ -17,3 +17,5 @@ jobs:
       run: uv run pycodestyle SOURCES tests
     - name: pydocstyle
       run: uv run pydocstyle SOURCES tests
+    - name: ruff
+      run: uv run ruff check SOURCES tests

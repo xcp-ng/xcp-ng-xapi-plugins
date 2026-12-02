@@ -25,6 +25,7 @@ Issues = "https://github.com/xcp-ng/xcp-ng-xapi-plugins/issues"
 checker = [
     "pycodestyle",
     "pydocstyle",
+    "ruff",
 ]
 test = [
     "pytest",
@@ -45,6 +46,29 @@ log_cli_date_format = "%b %d %H:%M:%S"
 # by the xcp-ng-xapi-plugins RPM from SOURCES/etc/xapi.d/plugins.
 # uv only manages the test environment.
 package = false
+
+[tool.ruff]
+# The sources must stay compatible with python 3.6 (XCP-ng 8.3);
+# ruff cannot express that (its oldest target is py37).
+target-version = "py37"
+line-length = 120
+
+[tool.ruff.lint]
+# E, W: pycodestyle (same ignores as the old [pycodestyle] setup.cfg section)
+# F: pyflakes
+# I: import sorting
+# B: bugbear
+select = ["E", "W", "F", "I", "B"]
+# W503/W504 are not implemented in ruff, so they stay ignored only in
+# the pycodestyle/flake8 configuration (setup.cfg).
+ignore = ["E261", "E302", "E305", "E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["xcpngutils"]
+
+[tool.ruff.lint.per-file-ignores]
+# raise-without-from-inside-except (not possible in py27)
+"SOURCES/**" = ["B904"]
 
 # Normal tooling doesn't support python 3.6, use Wox to set it up
 # XCP-ng 8.3 uses Python 3.6, XCP-ng 9.0 uses Python 3.12

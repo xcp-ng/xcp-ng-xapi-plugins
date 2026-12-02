@@ -3,6 +3,7 @@
 CHECKER =
 CHECKER += pycodestyle
 CHECKER += pydocstyle
+CHECKER += ruff
 
 MAIN =
 MAIN += wox
@@ -22,6 +23,9 @@ pycodestyle:
 
 pydocstyle:
 	uv run --group checker pydocstyle SOURCES tests
+
+ruff:
+	uv run --group checker ruff check
 
 wox:
 	rm -rf .venv
