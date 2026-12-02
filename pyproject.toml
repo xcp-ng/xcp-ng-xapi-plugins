@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "xcp-ng-xapi-plugins"
-version = "1.16.0"
+version = "1.19.0"
 requires-python = ">=3.6"
 authors = [{name = "XCP-ng maintainers"}]
 maintainers = [{name = "XCP-ng maintainers"}]
@@ -12,6 +12,9 @@ description = "Plugins for xen-api installed in XCP-ng"
 readme = "README.md"
 license = "AGPL-3.0-only"
 license-files = ["LICENSE"]
+dependencies = [
+    "xenapi",
+]
 
 [project.urls]
 Homepage = "https://xcp-ng.org/"
@@ -19,7 +22,11 @@ Repository = "https://github.com/xcp-ng/xcp-ng-xapi-plugins.git"
 Issues = "https://github.com/xcp-ng/xcp-ng-xapi-plugins/issues"
 
 [dependency-groups]
-test = ["pytest", "pyfakefs", "mock"]
+test = [
+    "pytest",
+    "pyfakefs",
+    "mock",
+]
 
 [pytest]
 testpaths = "tests"
