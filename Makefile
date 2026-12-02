@@ -4,6 +4,7 @@ FORMATS =
 FORMATS += autopep8
 FORMATS += pycodestyle
 FORMATS += pydocstyle
+FORMATS += pyright
 FORMATS += ruff
 FORMATS += uv-lock
 

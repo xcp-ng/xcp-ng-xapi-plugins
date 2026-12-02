@@ -25,6 +25,15 @@ repos:
         types: ["python"]
         stages: ["manual"]
 
+      - id: "pyright"
+        name: "run pyright"
+        language: "system"
+        require_serial: true
+        entry: "uv run pyright"
+        types: ["python"]
+        stages: ["manual"]
+        pass_filenames: false  # limited check, see pyproject.toml
+
       - id: "ruff"
         name: "run ruff"
         language: "system"
