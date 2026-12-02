@@ -17,6 +17,14 @@ repos:
         types: ["python"]
         stages: ["manual"]
 
+      - id: "ruff"
+        name: "run ruff"
+        language: "system"
+        require_serial: true
+        entry: "uv run ruff check"
+        types: ["python"]
+        stages: ["manual"]
+
       - id: "uv-lock"
         name: "check if the lockfile is up-to-date"
         language: "system"

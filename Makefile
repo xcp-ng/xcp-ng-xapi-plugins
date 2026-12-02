@@ -3,6 +3,7 @@
 FORMATS =
 FORMATS += pycodestyle
 FORMATS += pydocstyle
+FORMATS += ruff
 FORMATS += uv-lock
 
 TESTS =
