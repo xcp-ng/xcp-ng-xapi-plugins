@@ -17,6 +17,7 @@ jobs:
         - autopep8
         - pycodestyle
         - pydocstyle
+        - pyright
         - ruff
         - uv-lock
     steps:
