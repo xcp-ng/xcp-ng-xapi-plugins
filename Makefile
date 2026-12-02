@@ -1,6 +1,7 @@
 # Makefile to run static code checkers locally
 
 CHECKER =
+CHECKER += autopep8
 CHECKER += flake8
 CHECKER += pycodestyle
 CHECKER += pydocstyle
@@ -18,6 +19,9 @@ checker: $(CHECKER)
 
 # Equivalent to the GitHub Actions workflow in .github/workflows/main.yml
 main: $(MAIN)
+
+autopep8:
+	uv run --group checker autopep8 -r --diff --max-line-length 120 SOURCES tests
 
 flake8:
 	uv run --group checker flake8 SOURCES tests

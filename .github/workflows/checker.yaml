@@ -13,6 +13,8 @@ jobs:
     - uses: astral-sh/setup-uv@v6
     - name: uv sync
       run: uv sync --group checker
+    - name: autopep8
+      run: uv run autopep8 -r --diff --max-line-length 120 SOURCES tests
     - name: flake8
       run: uv run flake8 SOURCES tests
     - name: pycodestyle
