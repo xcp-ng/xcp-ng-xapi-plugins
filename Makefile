@@ -18,16 +18,10 @@ checker: $(CHECKER)
 main: $(MAIN)
 
 pycodestyle:
-	rm -rf .venv
-	python3 -m venv .venv
-	./.venv/bin/pip install pycodestyle
-	./.venv/bin/pycodestyle SOURCES tests
+	uv run --group checker pycodestyle SOURCES tests
 
 pydocstyle:
-	rm -rf .venv
-	python3 -m venv .venv
-	./.venv/bin/pip install pydocstyle
-	./.venv/bin/pydocstyle SOURCES tests
+	uv run --group checker pydocstyle SOURCES tests
 
 wox:
 	rm -rf .venv
