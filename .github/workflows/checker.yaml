@@ -13,6 +13,8 @@ jobs:
     - uses: astral-sh/setup-uv@v6
     - name: uv sync
       run: uv sync --group checker
+    - name: flake8
+      run: uv run flake8 SOURCES tests
     - name: pycodestyle
       run: uv run pycodestyle SOURCES tests
     - name: pydocstyle

@@ -1,6 +1,7 @@
 # Makefile to run static code checkers locally
 
 CHECKER =
+CHECKER += flake8
 CHECKER += pycodestyle
 CHECKER += pydocstyle
 CHECKER += ruff
@@ -17,6 +18,9 @@ checker: $(CHECKER)
 
 # Equivalent to the GitHub Actions workflow in .github/workflows/main.yml
 main: $(MAIN)
+
+flake8:
+	uv run --group checker flake8 SOURCES tests
 
 pycodestyle:
 	uv run --group checker pycodestyle SOURCES tests

@@ -23,6 +23,7 @@ Issues = "https://github.com/xcp-ng/xcp-ng-xapi-plugins/issues"
 
 [dependency-groups]
 checker = [
+    "flake8",
     "pycodestyle",
     "pydocstyle",
     "ruff",
