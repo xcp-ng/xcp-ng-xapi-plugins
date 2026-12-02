@@ -16,6 +16,7 @@ jobs:
         hook:
         - pycodestyle
         - pydocstyle
+        - ruff
         - uv-lock
     steps:
     - name: Checkout
