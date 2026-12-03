@@ -1,5 +1,6 @@
 from xcpngutils.filelocker import FileLocker
 
+
 class OperationLocker(FileLocker):
     def lock(self, override_timeout=None):
         try:

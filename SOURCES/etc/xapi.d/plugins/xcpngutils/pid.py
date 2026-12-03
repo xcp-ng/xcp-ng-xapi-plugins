@@ -1,6 +1,8 @@
-from xcpngutils.filelocker import FileLocker
 import os
 import sys
+
+from xcpngutils.filelocker import FileLocker
+
 
 class PidFile(FileLocker):
     def __init__(self, lockname=None, timeout=0, auto_remove=True, dir=None):
