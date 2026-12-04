@@ -11,14 +11,33 @@ jobs:
     - name: checkout
       uses: actions/checkout@v6
 
+    - name: Cache pyenv
+      id: pyenv-cache
+      uses: actions/cache@v4
+      with:
+        path: ~/.pyenv
+        key: pyenv-${{ runner.os }}-3.6.15-3.12.13
+
     - name: Set up Python
+      if: steps.pyenv-cache.outputs.cache-hit != 'true'
       uses: LizardByte/actions/actions/setup_python@v2026.227.200013
       with:
         python-version: |
           '3.6.15'
           '3.12.13'
+        update-environment: false
 
-    - name: Make XCP-ng python versions globally available 
+    - name: Use cached Python
+      if: steps.pyenv-cache.outputs.cache-hit == 'true'
+      run: |
+        test -x "$HOME/.pyenv/versions/3.6.15/bin/python3" || exit 1
+        test -x "$HOME/.pyenv/versions/3.12.13/bin/python3" || exit 1
+        echo "$HOME/.pyenv/shims" >> "$GITHUB_PATH"
+        echo "$HOME/.pyenv/bin" >> "$GITHUB_PATH"
+        sudo update-alternatives --install /usr/bin/python python "$HOME/.pyenv/shims/python" 1
+        python --version
+
+    - name: Make XCP-ng python versions globally available
       run: |
         sudo ln -s $(pyenv root)/versions/3.6.15/bin/python3.6 /usr/bin/
       # The following line is not needed as long as ubuntu 24.04 is used
