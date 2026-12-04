@@ -2,6 +2,8 @@
 
 FORMATS =
 FORMATS += autopep8
+FORMATS += py27-checksyntax
+FORMATS += py36-checksyntax
 FORMATS += pycodestyle
 FORMATS += pydocstyle
 FORMATS += pyright

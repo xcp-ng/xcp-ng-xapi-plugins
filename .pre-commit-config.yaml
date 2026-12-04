@@ -9,6 +9,22 @@ repos:
         types: ["python"]
         stages: ["manual"]
 
+      - id: "py27-checksyntax"
+        name: "check Python 2.7 syntax"
+        language: "docker_image"
+        require_serial: true
+        entry: "python:2.7.18-slim python2.7 scripts/checksyntax.py"
+        types: ["python"]
+        stages: ["manual"]
+
+      - id: "py36-checksyntax"
+        name: "check Python 3.6 syntax"
+        language: "system"
+        require_serial: true
+        entry: "python3.6 scripts/checksyntax.py"
+        types: ["python"]
+        stages: ["manual"]
+
       - id: "pycodestyle"
         name: "run pycodestyle"
         language: "system"
