@@ -1,0 +1,27 @@
+name: Static code checkers
+
+on: [push]
+
+jobs:
+  checker:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - uses: astral-sh/setup-uv@v6
+    - name: uv sync
+      run: uv sync --group checker
+    - name: autopep8
+      run: uv run autopep8 -r --diff --max-line-length 120 SOURCES tests
+    - name: flake8
+      run: uv run flake8 SOURCES tests
+    - name: py27compat
+      run: sh ./scripts/py27compat.sh SOURCES tests
+    - name: pycodestyle
+      run: uv run pycodestyle SOURCES tests
+    - name: pydocstyle
+      run: uv run pydocstyle SOURCES tests
+    - name: ruff
+      run: uv run ruff check SOURCES tests

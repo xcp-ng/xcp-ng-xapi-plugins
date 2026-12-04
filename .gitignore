@@ -1,3 +1,9 @@
+*.pyc
 **/__pycache__
 *.egg-info/
 build/
+.ruff_cache/
+.venv/
+.venv-*/
+.pytest_cache/
+.wox/
