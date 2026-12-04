@@ -3,7 +3,6 @@ import fcntl
 import os
 import signal
 import sys
-from functools import partial
 
 from xcpngutils import TimeoutException, timeout
 
@@ -121,7 +120,9 @@ class FileLocker(object):
         raise SystemExit(1)
 
     def _register_signal_handler(self):
-        self.previous_signal = signal.signal(signal.SIGTERM, partial(self._handle_sigterm, self))
+        def handler(signum, frame):
+            return self._handle_sigterm(signum, frame)
+        self.previous_signal = signal.signal(signal.SIGTERM, handler)
 
     def _unregister_signal_handler(self):
         signal.signal(signal.SIGTERM, self.previous_signal)
