@@ -17,6 +17,8 @@ jobs:
       run: uv run autopep8 -r --diff --max-line-length 120 SOURCES tests
     - name: flake8
       run: uv run flake8 SOURCES tests
+    - name: py27compat
+      run: sh ./scripts/py27compat.sh SOURCES tests
     - name: pycodestyle
       run: uv run pycodestyle SOURCES tests
     - name: pydocstyle

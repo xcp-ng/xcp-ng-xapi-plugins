@@ -3,6 +3,7 @@
 CHECKER =
 CHECKER += autopep8
 CHECKER += flake8
+CHECKER += py27compat
 CHECKER += pycodestyle
 CHECKER += pydocstyle
 CHECKER += pyright
@@ -26,6 +27,9 @@ autopep8:
 
 flake8:
 	uv run --group checker flake8 SOURCES tests
+
+py27compat:
+	sh ./scripts/py27compat.sh SOURCES tests
 
 pycodestyle:
 	uv run --group checker pycodestyle SOURCES tests
