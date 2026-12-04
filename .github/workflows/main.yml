@@ -1,5 +1,9 @@
 name: Run unit tests
 
+env:
+  PY36: 3.6.15
+  PY312: 3.12.13
+
 on:
   push:
   pull_request:
@@ -11,21 +15,37 @@ jobs:
     - name: checkout
       uses: actions/checkout@v6
 
+    - name: Detect runner image
+      run: echo "IMAGE_OS=$ImageOS" >> "$GITHUB_ENV"
+
+    - name: Cache pyenv
+      id: pyenv-cache
+      uses: actions/cache@v4
+      with:
+        path: ~/.pyenv
+        key: pyenv-${{ env.IMAGE_OS }}-${{ runner.arch }}-${{ env.PY36 }}-${{ env.PY312 }}
+
     - name: Set up Python
+      if: steps.pyenv-cache.outputs.cache-hit != 'true'
       uses: LizardByte/actions/actions/setup_python@v2026.227.200013
       with:
         python-version: |
-          '3.6.15'
-          '3.12.13'
+          '${{ env.PY36 }}'
+          '${{ env.PY312 }}'
+        update-environment: false
 
-    - name: Make XCP-ng python versions globally available 
+    - name: Expose pyenv Pythons
       run: |
-        sudo ln -s $(pyenv root)/versions/3.6.15/bin/python3.6 /usr/bin/
-      # The following line is not needed as long as ubuntu 24.04 is used
-      # sudo ln -s $(pyenv root)/versions/3.12.13/bin/python3.12 /usr/bin/
+        test -x "${HOME}/.pyenv/versions/${PY36}/bin/python3" || exit 1
+        test -x "${HOME}/.pyenv/versions/${PY312}/bin/python3" || exit 1
+        echo "${HOME}/.pyenv/versions/${PY36}/bin" >> "$GITHUB_PATH"
+        echo "${HOME}/.pyenv/versions/${PY312}/bin" >> "$GITHUB_PATH"
 
     - name: Install Environment manager
-      run: pip install wox
+      run: |
+        python3.6 --version
+        python3.12 --version
+        pip install wox
 
     - name: Run unit tests
       run: wox
