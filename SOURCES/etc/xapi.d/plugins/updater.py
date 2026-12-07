@@ -241,7 +241,7 @@ CONFIGURATION_FILE = '/etc/yum.repos.d/xcp-ng.repo'
 def get_proxies(session, args):
     config = ConfigParser.ConfigParser({'proxy': '_none_'})
     config.read(CONFIGURATION_FILE)
-    new_dict = dict((section, config.get(section, 'proxy', '_none_')) for section in config.sections())
+    new_dict = dict((section, config.get(section, 'proxy')) for section in config.sections())
     return json.dumps(new_dict)
 
 

@@ -22,13 +22,8 @@ class ConfigParser(object):
         except Exception:
             return False
 
-    def get(self, section_name, field_name, default_value=None):
-        try:
-            section = self._sections[section_name]
-            field = section[field_name]
-            return field
-        except Exception:
-            return default_value
+    def get(self, section_name, field_name):
+        return self._sections.get(section_name, {}).get(field_name, self._defaults.get(field_name))
 
     def set(self, section_name, field_name, value):
         self._sections[section_name][field_name] = value
