@@ -1,0 +1,20 @@
+# Makefile to run static code checkers locally
+
+FORMATS =
+FORMATS += pycodestyle
+FORMATS += pydocstyle
+FORMATS += uv-lock
+
+TESTS =
+TESTS += wox
+
+.PHONY: all format test $(FORMATS) $(TESTS)
+
+all: $(FORMATS) $(TESTS)
+
+format: $(FORMATS)
+
+test: $(TESTS)
+
+$(FORMATS) $(TESTS):
+	uv run prek -a $@

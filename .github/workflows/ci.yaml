@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Warm the Python cache
+    runs-on: ubuntu-24.04
+    steps:
+    - name: Checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Set up Pythons and uv
+      uses: $/.github/actions/setup-python
+
+    - name: Check Pythons
+      run: |
+        python3.6 --version
+        python3.12 --version
+
+  format:
+    needs: python
+    uses: $/.github/workflows/format.yaml
+
+  test:
+    needs: python
+    uses: $/.github/workflows/test.yaml
