@@ -6,6 +6,7 @@ import time
 import mock
 import pytest
 import XenAPIPlugin
+from conftest import plugins_lock_file
 from mocked_configparser import ConfigParser
 from updater import DEFAULT_REPOS, check_update, get_proxies, install, query_installed, set_proxies, update
 
@@ -183,7 +184,7 @@ def mocked_flock_wait_and_lock(fd, flags):
 @mock.patch('updater.run_command', autospec=True)
 class TestExceptionLockedFile:
     def test_check_update_with_empty_locked_file(self, run_command, timeout, TimeoutException, fs):
-        fs.create_file(pytest.plugins_lock_file)
+        fs.create_file(plugins_lock_file)
         run_command.return_value = {}
         timeout.return_value = 0
 
@@ -198,7 +199,7 @@ class TestExceptionLockedFile:
         assert e.value.params[1] == 'The updater plugin is busy (current operation: <UNKNOWN>)'
 
     def test_check_update_during_check_update(self, run_command, timeout, TimeoutException, fs):
-        fs.create_file(pytest.plugins_lock_file, contents='check_update')
+        fs.create_file(plugins_lock_file, contents='check_update')
         run_command.return_value = {}
         timeout.return_value = 0
 
@@ -213,7 +214,7 @@ class TestExceptionLockedFile:
         assert e.value.params[1] == 'The updater plugin is busy (current operation: check_update)'
 
     def test_update_during_check_update(self, run_command, timeout, TimeoutException, fs):
-        fs.create_file(pytest.plugins_lock_file, contents='check_update')
+        fs.create_file(plugins_lock_file, contents='check_update')
         run_command.return_value = {}
         timeout.return_value = 1 # We don't want to wait a long time in the unit tests. ;)
 
@@ -232,7 +233,7 @@ class TestExceptionLockedFile:
         assert e.value.params[1] == 'The updater plugin is busy (current operation: check_update)'
 
     def test_update_during_check_update_before_timeout(self, run_command, timeout, TimeoutException, fs):
-        fs.create_file(pytest.plugins_lock_file, contents='check_update')
+        fs.create_file(plugins_lock_file, contents='check_update')
         run_command.return_value = {}
         timeout.return_value = 1
 
@@ -248,7 +249,7 @@ class TestExceptionLockedFile:
         assert timeout.call_args_list == [((10,),), (), (), ()]
 
     def test_ckeck_update_during_update(self, run_command, timeout, TimeoutException, fs):
-        fs.create_file(pytest.plugins_lock_file, contents='update')
+        fs.create_file(plugins_lock_file, contents='update')
         run_command.return_value = {}
         timeout.return_value = 0
 
@@ -263,7 +264,7 @@ class TestExceptionLockedFile:
         assert e.value.params[1] == 'The updater plugin is busy (current operation: update)'
 
     def test_update_during_update(self, run_command, timeout, TimeoutException, fs):
-        fs.create_file(pytest.plugins_lock_file, contents='update')
+        fs.create_file(plugins_lock_file, contents='update')
         run_command.return_value = {}
         timeout.return_value = 1
 
@@ -286,7 +287,7 @@ class TestExceptionLockedFile:
 @mock.patch('updater.run_command', autospec=True)
 class TestNotLockedLockFile:
     def test_check_update_during_check_update(self, run_command, fs):
-        fs.create_file(pytest.plugins_lock_file, contents='check_update')
+        fs.create_file(plugins_lock_file, contents='check_update')
         run_command.return_value = {}
 
         expected = ' \
@@ -297,7 +298,7 @@ class TestNotLockedLockFile:
         assert json.loads(expected) == json.loads(res)
 
     def test_update_during_check_update(self, run_command, fs):
-        fs.create_file(pytest.plugins_lock_file, contents='check_update')
+        fs.create_file(plugins_lock_file, contents='check_update')
 
         run_command.return_value = {}
 
@@ -307,7 +308,7 @@ class TestNotLockedLockFile:
         )
 
     def test_ckeck_update_during_update(self, run_command, fs):
-        fs.create_file(pytest.plugins_lock_file, contents='update')
+        fs.create_file(plugins_lock_file, contents='update')
         run_command.return_value = {}
 
         expected = ' \
@@ -318,7 +319,7 @@ class TestNotLockedLockFile:
         assert json.loads(expected) == json.loads(res)
 
     def test_update_during_update(self, run_command, fs):
-        fs.create_file(pytest.plugins_lock_file, contents='update')
+        fs.create_file(plugins_lock_file, contents='update')
 
         run_command.return_value = {}
 
