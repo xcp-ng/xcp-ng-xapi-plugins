@@ -5,6 +5,11 @@ import re
 
 import XenAPIPlugin
 
+try:
+    from typing import NoReturn  # noqa: F401
+except ImportError:  # python 2.7 without typing module
+    pass
+
 from xcpngutils import configure_logging, error_wrapped, raise_plugin_error, run_command
 
 OPENFLOW_PROTOCOL = "OpenFlow11"
@@ -25,6 +30,7 @@ FROM = 1
 
 
 def log_and_raise_error(code, desc):
+    # type: (int, str) -> NoReturn
     _LOGGER.error(desc)
     raise_plugin_error(code, desc)
 
