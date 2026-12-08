@@ -65,10 +65,7 @@ class Parser:
         if mac_addr is None:
             return None
 
-        if (
-            not MAC_REGEX.match(mac_addr)
-            or MAC_REGEX.match(mac_addr).group(0) != mac_addr
-        ):
+        if not MAC_REGEX.match(mac_addr):
             log_and_raise_error(E_PARSER, "'{}' is not a valid MAC".format(mac_addr))
 
         return mac_addr
