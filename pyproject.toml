@@ -53,8 +53,8 @@ dev = {requires-python = ">=3.12"}
 # Type check with the oldest python the sources must support (XCP-ng 8.3).
 pythonVersion = "3.6"
 typeCheckingMode = "basic"
-include = ["SOURCES/etc/xapi.d/plugins/xcpngutils"]
-extraPaths = ["stubs"]
+include = ["SOURCES/etc/xapi.d/plugins/xcpngutils", "tests"]
+extraPaths = ["stubs", "SOURCES/etc/xapi.d/plugins"]
 # XenAPIPlugin is provided by xapi on the host, only a stub is available here
 reportMissingModuleSource = false
 
