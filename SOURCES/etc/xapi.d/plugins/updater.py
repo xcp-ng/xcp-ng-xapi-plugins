@@ -288,7 +288,7 @@ def set_proxies(session, args):
         else:
             raise Exception('Unexpected URL "%s" for proxy "%s" in section "%s"' % (url, proxies[section], section))
 
-    with open(CONFIGURATION_FILE, 'wb') as configfile:
+    with open(CONFIGURATION_FILE, 'w') as configfile:
         config.write(configfile)
     return ''
 
