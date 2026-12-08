@@ -22,7 +22,7 @@ def list_zfs_pools(session, args):
 
         def set_entry(pool, key, value):
             if pool in res:
-                res.get(pool)[key] = value
+                res[pool][key] = value
             else:
                 res[pool] = {key: value}
 
