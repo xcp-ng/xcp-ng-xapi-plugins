@@ -10,7 +10,7 @@ import yum
 try:
     from configparser import ConfigParser
 except ImportError:  # python 2
-    from ConfigParser import ConfigParser
+    from ConfigParser import ConfigParser  # type: ignore
 
 try:
     from typing import Tuple  # noqa: F401
