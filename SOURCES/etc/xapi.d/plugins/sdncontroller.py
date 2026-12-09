@@ -327,7 +327,6 @@ def build_rule_string(direction, ofport, args, uplink=False):
     # To / From
     rule_parts = {
         "priority": ("priority", "priority"),
-        "protocol": (None, None),
         "cookie": ("cookie", "cookie"),
         "ofport": ("in_port", "in_port"),
         "mac": ("dl_src", "dl_dst"),
