@@ -1,0 +1,63 @@
+name: Set up Pythons and uv
+description: Install (or restore from cache) the pyenv Pythons and uv needed by the static code checkers
+
+inputs:
+  py36:
+    description: Python 3.6 version to install
+    default: "3.6.15"
+  py312:
+    description: Python 3.12 version to install
+    default: "3.12.13"
+
+runs:
+  using: composite
+  steps:
+  - name: Detect runner image
+    id: runner
+    shell: bash
+    run: echo "image-os=$ImageOS" >> "$GITHUB_OUTPUT"
+
+  - name: Restore pyenv cache
+    id: pyenv-cache
+    uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+    with:
+      path: ~/.pyenv
+      # hash of this file: any change here (e.g. a LizardByte bump) rebuilds the Pythons right away
+      key: pyenv-${{ steps.runner.outputs.image-os }}-${{ runner.arch }}-${{ inputs.py36 }}-${{ inputs.py312 }}-${{ hashFiles('.github/actions/setup-python/action.yaml') }}
+
+  # Python 3.6 is no longer available from actions/setup-python: GitHub
+  # stopped providing it with the ubuntu-20.04 runner image, which has been
+  # retired. LizardByte's action builds the requested versions with pyenv on
+  # any runner image instead. 3.12 is built the same way, so it doesn't change
+  # when GitHub updates the runner image. The build is slow, so it only runs
+  # when the cache above misses.
+  - name: Build and set up Python
+    if: steps.pyenv-cache.outputs.cache-hit != 'true'
+    uses: LizardByte/actions/actions/setup_python@81873587bacc6842098865a35bbb32f2f21cee3b # v2026.1123.33249
+    with:
+      python-version: |
+        '${{ inputs.py36 }}'
+        '${{ inputs.py312 }}'
+      update-environment: false
+
+  - name: Save pyenv cache
+    if: steps.pyenv-cache.outputs.cache-hit != 'true'
+    uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+    with:
+      path: ~/.pyenv
+      key: ${{ steps.pyenv-cache.outputs.cache-primary-key }}
+
+  - name: Expose pyenv Pythons
+    shell: bash
+    env:
+      PY36: ${{ inputs.py36 }}
+      PY312: ${{ inputs.py312 }}
+    # only $HOME, and ci.yaml runs on push/pull_request only
+    run: | # zizmor: ignore[github-env]
+      test -x "${HOME}/.pyenv/versions/${PY36}/bin/python3" || exit 1
+      test -x "${HOME}/.pyenv/versions/${PY312}/bin/python3" || exit 1
+      echo "${HOME}/.pyenv/versions/${PY36}/bin" >> "$GITHUB_PATH"
+      echo "${HOME}/.pyenv/versions/${PY312}/bin" >> "$GITHUB_PATH"
+
+  - name: Install uv
+    uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2

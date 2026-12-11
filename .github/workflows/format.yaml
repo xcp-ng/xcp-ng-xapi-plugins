@@ -1,33 +1,30 @@
-name: Check coding style
+name: Run format checkers
 
-on: [push]
+on:
+  workflow_call: # called by ci.yaml, after the Python cache is warm
+
+permissions:
+  contents: read
 
 jobs:
-  pycodestyle:
-    runs-on: ubuntu-latest
+  format:
+    name: Run ${{ matrix.hook }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        hook:
+        - pycodestyle
+        - pydocstyle
+        - uv-lock
     steps:
-    - uses: actions/checkout@v2
-    - name: Set up Python
-      uses: actions/setup-python@v2
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install pycodestyle
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-    - name: pycodestyle
-      run: |
-        pycodestyle
-  pydocstyle:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v2
-    - name: Set up Python
-      uses: actions/setup-python@v2
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install pydocstyle
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-    - name: pydocstyle
-      run: |
-        pydocstyle
+    - name: Checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Set up Pythons and uv
+      uses: $/.github/actions/setup-python
+
+    - name: Run ${{ matrix.hook }}
+      run: uv run prek -a ${{ matrix.hook }}
