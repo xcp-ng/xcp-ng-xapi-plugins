@@ -15,13 +15,13 @@ LSBLK_COLUMNS = "NAME,KNAME,PKNAME,SIZE,TYPE,RO,MOUNTPOINT"
 DISK_BY = "id"
 
 def _run(cmd):
-    """Small helper to run a [cmd, ...] and get its decoded and stripped output."""
-    return run_command(cmd)["stdout"].decode("utf-8").strip()
+    """Small helper to run a [cmd, ...] and get its stripped output."""
+    return run_command(cmd)["stdout"].strip()
 
 def udev_export_db():
     """Check udev database to extract a dict of {device_name: [list, of, symlinks], ...}."""
     return {
-        re.search(r'N: (.*)', device).group(1):
+        re.search(r'N: (.*)', device).group(1):  # type: ignore  # 'N: ' presence checked below
         sorted("/dev/" + path for path in re.findall(r'S: (disk/by-(?:{})/.*)'.format(DISK_BY), device))
         for device in _run(["udevadm", "info", "--export-db"]).split("\n\n")
         if "S: disk/" in device and "N: " in device
