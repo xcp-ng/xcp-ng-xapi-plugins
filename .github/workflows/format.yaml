@@ -14,8 +14,13 @@ jobs:
       fail-fast: false
       matrix:
         hook:
+        - autopep8
+        - py27-checksyntax
+        - py36-checksyntax
         - pycodestyle
         - pydocstyle
+        - pyright
+        - ruff
         - uv-lock
     steps:
     - name: Checkout
