@@ -1,0 +1,28 @@
+name: Run tests
+
+on:
+  workflow_call: # called by ci.yaml, after the Python cache is warm
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run ${{ matrix.hook }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        hook:
+        - wox
+    steps:
+    - name: Checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Set up Pythons and uv
+      uses: $/.github/actions/setup-python
+
+    - name: Run ${{ matrix.hook }}
+      run: uv run prek -a ${{ matrix.hook }}

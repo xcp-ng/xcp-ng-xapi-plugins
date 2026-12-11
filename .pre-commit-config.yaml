@@ -1,0 +1,35 @@
+repos:
+  - repo: local
+    hooks:
+      - id: "pycodestyle"
+        name: "run pycodestyle"
+        language: "system"
+        require_serial: true
+        entry: "uv run pycodestyle"
+        types: ["python"]
+        stages: ["manual"]
+
+      - id: "pydocstyle"
+        name: "run pydocstyle"
+        language: "system"
+        require_serial: true
+        entry: "uv run pydocstyle"
+        types: ["python"]
+        stages: ["manual"]
+
+      - id: "uv-lock"
+        name: "check if the lockfile is up-to-date"
+        language: "system"
+        require_serial: true
+        entry: "uv lock --check"
+        stages: ["manual"]
+        pass_filenames: false
+
+      - id: "wox"
+        name: "run pytest using supported python versions"
+        language: "system"
+        require_serial: true
+        entry: "uv run wox"
+        types: ["python"]
+        stages: ["manual"]
+        pass_filenames: false

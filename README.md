@@ -2,6 +2,33 @@
 
 This repo hosts all the extra plugins installed in a XCP-ng host in `/etc/xapi.d/plugins`.
 
+## Development
+
+The sources must stay compatible with the oldest python the plugins run on:
+**Python 2.7** on XCP-ng 8.3 (**3.6** is also available) and **Python 3.12** on XCP-ng 9.0.
+
+All the tooling is managed with [uv](https://docs.astral.sh/uv/),
+it runs under Python 3.12, but checks are done to ensure source code compatibility with older python versions.
+
+Running all the checks locally needs `python3.6` and `python3.12` in `PATH` (for the `wox` tests).
+
+### Run the checks
+
+```bash
+# using make(1)
+make            # all the checks
+make format     # format checks only
+make test       # tests only
+make pydocstyle # a single hook
+
+# using prek
+uv run prek -a --stage manual # all the checks
+uv run prek -a pydocstyle     # a single hook
+```
+
+The CI runs the same hooks.
+
+
 ## Return format
 
 A plugin should respect this return format:
@@ -445,15 +472,4 @@ $ xe host-call-plugin host-uuid=<uuid> plugin=sdncontroller.py args:bridge=xenbr
   "stderr": "ovs-ofctl: xenbr10 is not a bridge or a socket\n",
   "stdout": ""
 }
-```
-
-## Tests
-
-Install the test dependencies:
-```bash
-pip install --group test
-```
-and run the tests:
-```bash
-pytest
 ```
