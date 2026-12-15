@@ -5,6 +5,11 @@ import re
 
 import XenAPIPlugin
 
+try:
+    from typing import NoReturn  # noqa: F401
+except ImportError:  # python 2.7 without typing module
+    pass
+
 from xcpngutils import configure_logging, error_wrapped, raise_plugin_error, run_command
 
 OPENFLOW_PROTOCOL = "OpenFlow11"
@@ -25,6 +30,7 @@ FROM = 1
 
 
 def log_and_raise_error(code, desc):
+    # type: (int, str) -> NoReturn
     _LOGGER.error(desc)
     raise_plugin_error(code, desc)
 
@@ -59,10 +65,7 @@ class Parser:
         if mac_addr is None:
             return None
 
-        if (
-            not MAC_REGEX.match(mac_addr)
-            or MAC_REGEX.match(mac_addr).group(0) != mac_addr
-        ):
+        if not MAC_REGEX.match(mac_addr):
             log_and_raise_error(E_PARSER, "'{}' is not a valid MAC".format(mac_addr))
 
         return mac_addr
@@ -324,7 +327,6 @@ def build_rule_string(direction, ofport, args, uplink=False):
     # To / From
     rule_parts = {
         "priority": ("priority", "priority"),
-        "protocol": (None, None),
         "cookie": ("cookie", "cookie"),
         "ofport": ("in_port", "in_port"),
         "mac": ("dl_src", "dl_dst"),

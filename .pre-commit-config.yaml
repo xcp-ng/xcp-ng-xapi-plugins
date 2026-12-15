@@ -1,6 +1,30 @@
 repos:
   - repo: local
     hooks:
+      - id: "autopep8"
+        name: "run autopep8"
+        language: "system"
+        require_serial: true
+        entry: "uv run autopep8 --global-config /dev/null --diff --exit-code"
+        types: ["python"]
+        stages: ["manual"]
+
+      - id: "py27-checksyntax"
+        name: "check Python 2.7 syntax"
+        language: "docker_image"
+        require_serial: true
+        entry: "python:2.7.18-slim python2.7 scripts/checksyntax.py"
+        types: ["python"]
+        stages: ["manual"]
+
+      - id: "py36-checksyntax"
+        name: "check Python 3.6 syntax"
+        language: "system"
+        require_serial: true
+        entry: "python3.6 scripts/checksyntax.py"
+        types: ["python"]
+        stages: ["manual"]
+
       - id: "pycodestyle"
         name: "run pycodestyle"
         language: "system"
@@ -14,6 +38,23 @@ repos:
         language: "system"
         require_serial: true
         entry: "uv run pydocstyle"
+        types: ["python"]
+        stages: ["manual"]
+
+      - id: "pyright"
+        name: "run pyright"
+        language: "system"
+        require_serial: true
+        entry: "uv run pyright"
+        types: ["python"]
+        stages: ["manual"]
+        pass_filenames: false  # limited check, see pyproject.toml
+
+      - id: "ruff"
+        name: "run ruff"
+        language: "system"
+        require_serial: true
+        entry: "uv run ruff check"
         types: ["python"]
         stages: ["manual"]
 
