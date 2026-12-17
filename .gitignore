@@ -1,6 +1,7 @@
 **/__pycache__
 *.egg-info/
 build/
+.py27/
 .ruff_cache/
 .venv/
 .wox/

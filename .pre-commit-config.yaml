@@ -17,6 +17,15 @@ repos:
         types: ["python"]
         stages: ["manual"]
 
+      - id: "py27-pytest"
+        name: "run pytest using Python 2.7"
+        language: "docker_image"
+        require_serial: true
+        entry: "python:2.7-buster sh scripts/py27-pytest.sh"
+        types: ["python"]
+        stages: ["manual"]
+        pass_filenames: false
+
       - id: "py36-checksyntax"
         name: "check Python 3.6 syntax"
         language: "system"

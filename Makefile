@@ -11,6 +11,7 @@ FORMATS += ruff
 FORMATS += uv-lock
 
 TESTS =
+TESTS += py27-pytest
 TESTS += wox
 
 .PHONY: all format test $(FORMATS) $(TESTS)
