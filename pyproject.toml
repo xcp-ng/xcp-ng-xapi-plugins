@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "xcp-ng-xapi-plugins"
-version = "1.16.0"
+version = "1.19.0"
 requires-python = ">=3.6"
 authors = [{name = "XCP-ng maintainers"}]
 maintainers = [{name = "XCP-ng maintainers"}]
@@ -20,17 +20,25 @@ Issues = "https://github.com/xcp-ng/xcp-ng-xapi-plugins/issues"
 
 [dependency-groups]
 dev = [
+    "autopep8",
     "pydocstyle",
     "pycodestyle",
     "pyfakefs",
+    "pyright[nodejs]",
     "pytest",
     "prek",
     "mock",
+    "ruff",
     "wox",
 ]
 
-[pytest]
-testpaths = "tests"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+log_cli = true
+log_cli_level = "info"
+log_cli_format = "%(asctime)s %(levelname)s %(message)s"
+log_cli_date_format = "%b %d %H:%M:%S"
 
 [tool.uv]
 # This repo is not a distributable python package: the sources are installed
@@ -40,6 +48,38 @@ package = false
 
 [tool.uv.dependency-groups]
 dev = {requires-python = ">=3.12"}
+
+[tool.pyright]
+# Type check with the oldest python the sources must support (XCP-ng 8.3).
+pythonVersion = "3.6"
+typeCheckingMode = "basic"
+include = ["SOURCES", "tests"]
+extraPaths = ["stubs", "SOURCES/etc/xapi.d/plugins"]
+# XenAPIPlugin is provided by xapi on the host, only a stub is available here
+reportMissingModuleSource = false
+
+[tool.ruff]
+# The sources must stay compatible with python 3.6 (XCP-ng 8.3);
+# ruff cannot express that (its oldest target is py37).
+target-version = "py37"
+line-length = 120
+
+[tool.ruff.lint]
+# E, W: pycodestyle (same ignores as the old [pycodestyle] setup.cfg section)
+# F: pyflakes
+# I: import sorting
+# B: bugbear
+select = ["E", "W", "F", "I", "B"]
+# W503/W504 are not implemented in ruff, so they stay ignored only in
+# the pycodestyle configuration (setup.cfg).
+ignore = ["E261", "E302", "E305", "E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["xcpngutils"]
+
+[tool.ruff.lint.per-file-ignores]
+# raise-without-from-inside-except (not possible in py27)
+"SOURCES/**" = ["B904"]
 
 # Normal tooling doesn't support python 3.6, use Wox to set it up
 # XCP-ng 8.3 uses Python 3.6, XCP-ng 9.0 uses Python 3.12
