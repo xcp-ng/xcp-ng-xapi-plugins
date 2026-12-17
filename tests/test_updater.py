@@ -146,20 +146,24 @@ class TestIsInstalled:
         assert json.loads(result) == {'test': ''}
 
     def test_with_many_packages(self, run_command, fs):
-        run_command.return_value = {
-            'stdout':
-            'toto.rpm\n'
-            'package tata is not installed\n'
-            'titi.rpm\n',
+        # rpm prints one line per argument, in argument order (unordered on python 2.7)
+        rpm_q = {
+            'toto': 'toto.rpm',
+            'tata': 'package tata is not installed',
+            'titi': 'titi.rpm',
+        }
+        run_command.side_effect = lambda command, check: {
+            'stdout': '\n'.join(rpm_q[p] for p in command[2:]),
             'stderr': '',
-            'returncode': 0
+            'returncode': 0,
         }
 
         packages = 'toto,tata,titi'
         result = query_installed(mock.MagicMock(), {'packages': packages})
-        run_command.assert_called_once_with(
-            ['rpm', '-q'] + packages.split(','), False
-        )
+        run_command.assert_called_once_with(mock.ANY, check=False)
+        command = run_command.call_args[0][0]
+        assert command[:2] == ['rpm', '-q']
+        assert sorted(command[2:]) == sorted(packages.split(','))
 
         assert json.loads(result) == {'toto': 'toto.rpm', 'tata': '', 'titi': 'titi.rpm'}
 
