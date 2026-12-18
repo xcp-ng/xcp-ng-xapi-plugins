@@ -7,7 +7,8 @@ import pytest
 
 
 def pytest_configure():
-    pytest.plugins_lock_file = '/var/lib/xcp-ng-xapi-plugins/pytest.lock'
+    # Same name as FileLocker._make_filename: it depends on the test runner (pytest, python -m pytest, IDE).
+    pytest.plugins_lock_file = '/var/lib/xcp-ng-xapi-plugins/{}.lock'.format(os.path.basename(sys.argv[0]))  # type: str
 
 # Not installed.
 sys.modules['XenAPIPlugin'] = mocked_xen_api_plugin
