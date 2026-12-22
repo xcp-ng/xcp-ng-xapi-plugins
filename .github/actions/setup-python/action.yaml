@@ -33,7 +33,7 @@ runs:
   # when the cache above misses.
   - name: Build and set up Python
     if: steps.pyenv-cache.outputs.cache-hit != 'true'
-    uses: LizardByte/actions/actions/setup_python@81873587bacc6842098865a35bbb32f2f21cee3b # v2026.1123.33249
+    uses: LizardByte/actions/actions/setup_python@7132daf65066fbdeac666008a3b3ae87c8311d86 # v2026.1213.30823
     with:
       python-version: |
         '${{ inputs.py36 }}'
