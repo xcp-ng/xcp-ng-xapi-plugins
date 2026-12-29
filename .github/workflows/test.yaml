@@ -14,6 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         hook:
+        - py27-pytest
         - wox
     steps:
     - name: Checkout
@@ -24,5 +25,20 @@ jobs:
     - name: Set up Pythons and uv
       uses: $/.github/actions/setup-python
 
+    - name: Restore Python 2.7 dependencies cache
+      id: py27-cache
+      if: matrix.hook == 'py27-pytest'
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .py27
+        key: py27-${{ runner.os }}-${{ hashFiles('scripts/py27-pytest.sh') }}
+
     - name: Run ${{ matrix.hook }}
       run: uv run prek -a ${{ matrix.hook }}
+
+    - name: Save Python 2.7 dependencies cache
+      if: matrix.hook == 'py27-pytest' && steps.py27-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .py27
+        key: ${{ steps.py27-cache.outputs.cache-primary-key }}

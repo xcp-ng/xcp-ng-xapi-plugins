@@ -1,4 +1,4 @@
-import pathlib
+import os
 import sys
 
 import mocked_xen_api_plugin
@@ -7,7 +7,8 @@ import pytest
 
 
 def pytest_configure():
-    pytest.plugins_lock_file = '/var/lib/xcp-ng-xapi-plugins/pytest.lock'
+    # Same name as FileLocker._make_filename: it depends on the test runner (pytest, python -m pytest, IDE).
+    pytest.plugins_lock_file = '/var/lib/xcp-ng-xapi-plugins/{}.lock'.format(os.path.basename(sys.argv[0]))  # type: str
 
 # Not installed.
 sys.modules['XenAPIPlugin'] = mocked_xen_api_plugin
@@ -15,6 +16,6 @@ sys.modules['XenAPIPlugin'] = mocked_xen_api_plugin
 # Mock yum globally, module is not necessarily present on the system.
 sys.modules['yum'] = mocked_yum
 
-sys.path.append(str(pathlib.Path(__file__).parent.resolve()) + '/../SOURCES/etc/xapi.d/plugins')
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', 'SOURCES', 'etc', 'xapi.d', 'plugins'))
 
 pytest_plugins = ("pyfakefs",)
