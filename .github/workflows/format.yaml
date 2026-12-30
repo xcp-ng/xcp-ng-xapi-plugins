@@ -32,4 +32,4 @@ jobs:
       uses: $/.github/actions/setup-python
 
     - name: Run ${{ matrix.hook }}
-      run: uv run prek -a ${{ matrix.hook }}
+      run: uv run prek -a -v ${{ matrix.hook }}

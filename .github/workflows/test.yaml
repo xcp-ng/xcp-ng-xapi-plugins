@@ -34,7 +34,7 @@ jobs:
         key: py27-${{ runner.os }}-${{ hashFiles('scripts/py27-pytest.sh') }}
 
     - name: Run ${{ matrix.hook }}
-      run: uv run prek -a ${{ matrix.hook }}
+      run: uv run prek -a -v ${{ matrix.hook }}
 
     - name: Save Python 2.7 dependencies cache
       if: matrix.hook == 'py27-pytest' && steps.py27-cache.outputs.cache-hit != 'true'
