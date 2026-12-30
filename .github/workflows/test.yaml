@@ -1,7 +1,8 @@
 name: Run tests
 
 on:
-  workflow_call: # called by ci.yaml, after the Python cache is warm
+  push:
+  pull_request:
 
 permissions:
   contents: read
@@ -15,30 +16,33 @@ jobs:
       matrix:
         hook:
         - py27-pytest
-        - wox
+        - py36-pytest
+        - py312-pytest
     steps:
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
 
-    - name: Set up Pythons and uv
-      uses: $/.github/actions/setup-python
+    - name: Install uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        python-version: "3.12"
 
-    - name: Restore Python 2.7 dependencies cache
-      id: py27-cache
-      if: matrix.hook == 'py27-pytest'
+    - name: Restore test dependencies cache
+      id: pytest-cache
+      if: matrix.hook != 'py312-pytest' # uses uv, not scripts/pytest.sh
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: .py27
-        key: py27-${{ runner.os }}-${{ hashFiles('scripts/py27-pytest.sh') }}
+        path: .pytest-home
+        key: ${{ matrix.hook }}-${{ runner.os }}-${{ hashFiles('scripts/pytest.sh') }}
 
     - name: Run ${{ matrix.hook }}
       run: uv run prek -a ${{ matrix.hook }}
 
-    - name: Save Python 2.7 dependencies cache
-      if: matrix.hook == 'py27-pytest' && steps.py27-cache.outputs.cache-hit != 'true'
+    - name: Save test dependencies cache
+      if: matrix.hook != 'py312-pytest' && steps.pytest-cache.outputs.cache-hit != 'true'
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: .py27
-        key: ${{ steps.py27-cache.outputs.cache-primary-key }}
+        path: .pytest-home
+        key: ${{ steps.pytest-cache.outputs.cache-primary-key }}

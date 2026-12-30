@@ -10,8 +10,8 @@ The sources must stay compatible with the oldest python the plugins run on:
 All the tooling is managed with [uv](https://docs.astral.sh/uv/),
 it runs under Python 3.12, but checks are done to ensure source code compatibility with older python versions.
 
-Running all the checks locally needs `python3.6` and `python3.12` in `PATH` (for the `wox` tests),
-and podman or docker (the Python 2.7 syntax check runs in a container).
+Running all the checks locally needs podman or docker
+(the tests and the syntax checks for Python 2.7 and 3.6 run in containers).
 
 Please use [PEP 484 type comments](https://peps.python.org/pep-0484/#type-comments) (`# type: (int) -> None`) for typing,
 as the code needs to be Python 2.7 compatible.

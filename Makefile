@@ -12,7 +12,8 @@ FORMATS += uv-lock
 
 TESTS =
 TESTS += py27-pytest
-TESTS += wox
+TESTS += py36-pytest
+TESTS += py312-pytest
 
 .PHONY: all format test $(FORMATS) $(TESTS)
 

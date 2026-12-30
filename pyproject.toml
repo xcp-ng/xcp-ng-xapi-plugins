@@ -29,7 +29,6 @@ dev = [
     "prek",
     "mock",
     "ruff",
-    "wox",
 ]
 
 [tool.pytest.ini_options]
@@ -80,12 +79,3 @@ known-first-party = ["xcpngutils"]
 [tool.ruff.lint.per-file-ignores]
 # raise-without-from-inside-except (not possible in py27)
 "SOURCES/**" = ["B904"]
-
-# Normal tooling doesn't support python 3.6, use Wox to set it up
-# XCP-ng 8.3 uses Python 3.6, XCP-ng 9.0 uses Python 3.12
-[tool.wox.showcase]
-envlist = ["py36", "py312"]
-deps = ["pytest", "pyfakefs", "mock"]
-commands = ["pytest"]
-
-[tool.wox.wox_configuration]

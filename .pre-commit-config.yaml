@@ -21,18 +21,36 @@ repos:
         name: "run pytest using Python 2.7"
         language: "docker_image"
         require_serial: true
-        entry: "python:2.7-buster sh scripts/py27-pytest.sh"
+        entry: "python:2.7-buster sh scripts/pytest.sh"
         types: ["python"]
         stages: ["manual"]
         pass_filenames: false
 
       - id: "py36-checksyntax"
         name: "check Python 3.6 syntax"
-        language: "system"
+        language: "docker_image"
         require_serial: true
-        entry: "python3.6 scripts/checksyntax.py"
+        entry: "python:3.6-slim python3.6 scripts/checksyntax.py"
         types: ["python"]
         stages: ["manual"]
+
+      - id: "py36-pytest"
+        name: "run pytest using Python 3.6"
+        language: "docker_image"
+        require_serial: true
+        entry: "python:3.6-slim sh scripts/pytest.sh"
+        types: ["python"]
+        stages: ["manual"]
+        pass_filenames: false
+
+      - id: "py312-pytest"
+        name: "run pytest using Python 3.12"
+        language: "system"
+        require_serial: true
+        entry: "uv run --isolated --locked --python 3.12 pytest"
+        types: ["python"]
+        stages: ["manual"]
+        pass_filenames: false
 
       - id: "pycodestyle"
         name: "run pycodestyle"
@@ -72,14 +90,5 @@ repos:
         language: "system"
         require_serial: true
         entry: "uv lock --check"
-        stages: ["manual"]
-        pass_filenames: false
-
-      - id: "wox"
-        name: "run pytest using supported python versions"
-        language: "system"
-        require_serial: true
-        entry: "uv run wox"
-        types: ["python"]
         stages: ["manual"]
         pass_filenames: false

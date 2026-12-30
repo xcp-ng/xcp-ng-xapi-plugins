@@ -1,7 +1,8 @@
 name: Run format checkers
 
 on:
-  workflow_call: # called by ci.yaml, after the Python cache is warm
+  push:
+  pull_request:
 
 permissions:
   contents: read
@@ -28,8 +29,10 @@ jobs:
       with:
         persist-credentials: false
 
-    - name: Set up Pythons and uv
-      uses: $/.github/actions/setup-python
+    - name: Install uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        python-version: "3.12"
 
     - name: Run ${{ matrix.hook }}
       run: uv run prek -a ${{ matrix.hook }}
