@@ -12,10 +12,15 @@ try:
 except ImportError:  # python 2
     from ConfigParser import ConfigParser
 
+try:
+    from typing import Tuple  # noqa: F401
+except ImportError:  # python 2.7 without typing module
+    pass
+
 from xcpngutils import configure_logging, error_wrapped, run_command
 from xcpngutils.filelocker import FileLocker
 
-DEFAULT_REPOS = ('xcp-ng-base', 'xcp-ng-updates', 'xcp-ng-linstor')
+DEFAULT_REPOS = ('xcp-ng-base', 'xcp-ng-updates', 'xcp-ng-linstor') # type: Tuple[str, ...]
 
 
 class OperationException(Exception):

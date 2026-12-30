@@ -172,7 +172,7 @@ class TestIpmitool:
         # If the command failed with a known error the IPMI is not available
         run_command.side_effect = ProcessException(
             1,
-            "",
+            [""],
             "",
             IPMITOOL_NORMAL_ERROR,
         )
@@ -185,7 +185,7 @@ class TestIpmitool:
         # raised
         run_command.side_effect = ProcessException(
             1,
-            "",
+            [""],
             "",
             IPMITOOL_ABNORMAL_ERROR,
         )
