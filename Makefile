@@ -1,5 +1,8 @@
 # Makefile to run static code checkers locally
 
+# set V to anything but 0 to run prek in verbose mode
+V ?= 0
+
 FORMATS =
 FORMATS += autopep8
 FORMATS += py27-checksyntax
@@ -23,4 +26,4 @@ format: $(FORMATS)
 test: $(TESTS)
 
 $(FORMATS) $(TESTS):
-	uv run prek -a $@
+	uv run prek -a $(if $(filter-out 0,$(V)),-v) $@
