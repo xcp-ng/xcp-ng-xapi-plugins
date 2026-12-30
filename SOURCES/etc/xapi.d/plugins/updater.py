@@ -10,7 +10,7 @@ import yum
 try:
     from configparser import ConfigParser
 except ImportError:  # python 2
-    from ConfigParser import ConfigParser
+    from ConfigParser import ConfigParser  # type: ignore
 
 try:
     from typing import Tuple  # noqa: F401
@@ -83,12 +83,14 @@ class OperationLocker(FileLocker):
         self._raise_busy()
 
     def _locked(self):
+        assert self.file is not None
         self.file.seek(0)
         self.file.truncate()
         self.file.write('{}\n'.format(self.operation))
         self.file.flush()
 
     def _unlocked(self):
+        assert self.file is not None
         self.file.seek(0)
         self.file.truncate()
         self.file.flush()
